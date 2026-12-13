@@ -378,9 +378,25 @@ Paper numbering: `Paper_{N+2}` = SAMPLE PAPER `N` (new book); source ranges in
 SAMPLE PAPER 01..20, year heading "Class - 12th Exam - 2026 - 27"; content
 pages 576×792; CONTENT_TOP=56, CONTENT_BOT=755 (content reaches 749.6;
 footer line at y 769–783); header baseline unchanged (44.0083); anchors at
-x=36/297 only; dx ±261 unchanged; 795 `SSol :` markers, no `Ans :` variant;
+x=36/297 only; dx ±261 unchanged; 795 `SSol :` markers + `Ans :` variant in
+SP04 (marker rows may carry a leading \x01 — regex must allow it);
 engine `.work/extract27.py` (paths + rotated-NODIA filter + 545 redaction
 right edge are the only deltas from the 2025-26 engine).
+
+**Solutions PDFs (`Nodia_2026-27/solutions/`, `solutions27.py`):** inverted
+keep/drop machine over the same stream (anchor → drop question text + label
+slot "N." bound to the following piece so labels never orphan across columns;
+`SSol`/`Ans` → keep; sect → keep; mark → drop until next sol). Preamble: keep
+title rows + rule, drop General Instructions (row clusters can mix title with
+instruction lines — split at ROW level). Inline book ads = curved-text boxes
+at exact width 243pt (h=50 odd / 71 even papers, 16 of 20 papers) and star
+rows `***` — drop (never in question PDFs; they live in solution regions).
+Answer-key letters: 353 from conclusion phrases ("Thus (b) is correct option"),
+47 from letters printed after `SSol :`/`Ans :` (SP03/04 style) or
+concluded-value↔option matches — always verify against solution text.
+Base-14 Times-Bold ('tibo') for inserted labels/key: the source's embedded
+Euclid-Bold is a subset that silently lacks glyphs (e.g. 'B'). Save deliverables
+with `garbage=4, deflate=True, use_objstms=1` (slab-built PDFs shrink ~5×).
 
 ---
 
