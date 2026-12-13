@@ -343,6 +343,11 @@ when something looks wrong.
 | Kept/dropped choices wrong at `or` | treated x=54/315 `or` spans as choice markers (they're solution math fragments in the new source) | only bold-serif standalone ` O`/`\x01O` rows are separators; role via lookahead (§6.4) |
 | `gh repo view --json visibility` errors | invalid field name | `--json isPrivate` |
 | Anchor missing from check | scanned only left margin | scan both column margins (§7.1) |
+| Page-1 size used as PW/PH → validate fails | front-matter pages can have a different trim than content pages (2026-27: 572.4×788.4 vs 576×792) | measure a CONTENT page for PW/PH |
+| Red watermark fragments appear in output | source prints rotated NODIA overlays ON TOP of content (2026-27 book); pasted clips carry the overlay glued to its text | exclude overlays from rows (rotated-line filter), let riding fragments stay (source-faithful); disclose — erasing them punches holes in question text |
+| Ad pages assumed contiguous between papers | 2026-27 book interleaves full-page image ads INSIDE paper blocks | classify content by header marker (run header OR printed number), never by adjacency; inspect every anchorless page |
+| Contents page disagrees with solved printed numbers | contents listed SP01 at printed 5; truth was printed = pos + 3 | contents only disambiguates; anchor-stream check proves membership |
+| Huge source file can't reach the sandbox via curl | bash egress limited; Google blocked | Drive connector `download_file` stages binaries to `google_drive/<name>` in the workspace — use it |
 
 ---
 
@@ -368,6 +373,14 @@ column dx translation ≈ ±261 pt
 Paper numbering: `Paper_{N+2}` = SAMPLE PAPER `N` (new book); source ranges in
 `extracted_papers/extraction_report.md`. Old papers: Paper_01 = CBSE Exam Paper
 2026, Paper_02 = CBSE Exam Paper 2025.
+
+**2026-27 book (`Nodia_2026-27/`, separate deliverable):** `Paper_01..20` =
+SAMPLE PAPER 01..20, year heading "Class - 12th Exam - 2026 - 27"; content
+pages 576×792; CONTENT_TOP=56, CONTENT_BOT=755 (content reaches 749.6;
+footer line at y 769–783); header baseline unchanged (44.0083); anchors at
+x=36/297 only; dx ±261 unchanged; 795 `SSol :` markers, no `Ans :` variant;
+engine `.work/extract27.py` (paths + rotated-NODIA filter + 545 redaction
+right edge are the only deltas from the 2025-26 engine).
 
 ---
 
