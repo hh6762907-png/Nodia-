@@ -22,7 +22,7 @@ Google Drive). Output: `extracted_papers/Paper_01..20.pdf` = SAMPLE PAPER
 - [x] batch SP16–20 → validate (Paper_16..20: 5,5,5,5,5 pp — OK, no leaks)
 - [x] final QA (visual, 15 pages of 104 inspected incl. red-pixel scan) + reports
       (extracted_papers/extraction_report.md, extracted_papers/audit_report.md)
-- [ ] commit + push (deliverables only; source PDF & .work stay out of git)
+- [x] commit + push (deliverables only; source PDF & .work stay out of git)
 
 ## Final result
 20 PDFs, 104 pages total (5,6,5,5,5,6,5,5,5,5,5,5,6,6,5,5,5,5,5,5).
